@@ -1,0 +1,62 @@
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+@import "@fontsource/nunito/900.css";
+@import "@fontsource/nunito/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(20, 184, 166, 0.18), transparent 28%),
+      radial-gradient(circle at 90% 12%, rgba(250, 204, 21, 0.18), transparent 24%),
+      linear-gradient(180deg, #fffdf7 0%, #f0fdf4 54%, #ecfeff 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: transparent;
+    color: #0f172a;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply w-full rounded-2xl border border-white/70 bg-white/90 px-4 py-3 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .standly-app-bg {
+    background:
+      radial-gradient(circle at top left, rgba(134, 239, 172, 0.42), transparent 24%),
+      radial-gradient(circle at top right, rgba(250, 204, 21, 0.3), transparent 21%),
+      linear-gradient(180deg, rgba(255, 253, 246, 0.96) 0%, rgba(240, 253, 244, 0.96) 52%, rgba(236, 254, 255, 0.96) 100%);
+  }
+
+  .standly-panel {
+    @apply rounded-[30px] border border-white/80 bg-white/75 shadow-standly backdrop-blur-xl;
+  }
+
+  .standly-hero-action button {
+    font-family: inherit !important;
+    font-weight: 900 !important;
+  }
+}

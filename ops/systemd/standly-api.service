@@ -1,0 +1,15 @@
+[Unit]
+Description=Standly API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/standly
+EnvironmentFile=/opt/standly/.env
+ExecStart=/usr/bin/pnpm --filter @standly/server-api start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

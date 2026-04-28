@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: standly-postgres
+    environment:
+      POSTGRES_DB: standly
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d standly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server-api:
+    build:
+      context: .
+      dockerfile: apps/server-api/Dockerfile
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+    volumes:
+      - standly_data:/app/data
+
+  server-worker:
+    build:
+      context: .
+      dockerfile: apps/server-worker/Dockerfile
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin-web:
+    build:
+      context: .
+      dockerfile: apps/admin-web/Dockerfile
+    depends_on:
+      - server-api
+    ports:
+      - "4173:4173"
+
+volumes:
+  postgres_data:
+  standly_data:

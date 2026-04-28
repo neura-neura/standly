@@ -1,0 +1,198 @@
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+@import "@fontsource/nunito/900.css";
+@import "@fontsource/nunito/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.22), transparent 28%),
+      radial-gradient(circle at 80% 12%, rgba(250, 204, 21, 0.18), transparent 24%),
+      linear-gradient(180deg, #fffdf6 0%, #f2fff6 55%, #eefdf8 100%);
+    color: #0f172a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: transparent;
+    color: #0f172a;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  input,
+  textarea {
+    @apply w-full rounded-2xl border border-white/70 bg-white/90 px-4 py-3 text-sm font-bold text-slate-800 shadow-sm outline-none transition focus:border-emerald-300 focus:ring-4 focus:ring-emerald-100;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  html.standly-transparent-window,
+  body.standly-transparent-window,
+  #root.standly-transparent-window-root {
+    min-height: auto;
+    background: transparent !important;
+    overflow: hidden !important;
+  }
+}
+
+@layer components {
+  .standly-app-bg {
+    background:
+      radial-gradient(circle at top left, rgba(134, 239, 172, 0.42), transparent 24%),
+      radial-gradient(circle at top right, rgba(250, 204, 21, 0.3), transparent 21%),
+      linear-gradient(180deg, rgba(255, 253, 246, 0.96) 0%, rgba(240, 253, 244, 0.96) 52%, rgba(236, 254, 255, 0.96) 100%);
+  }
+
+  .standly-panel {
+    @apply rounded-[30px] border border-white/80 bg-white/75 shadow-standly backdrop-blur-xl;
+  }
+
+  .standly-hero-action button {
+    font-family: inherit !important;
+    font-weight: 900 !important;
+  }
+
+  .standly-overlay-shell {
+    display: inline-flex;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .standly-overlay-resize-frame {
+    position: absolute;
+    inset: 2px;
+    border-radius: 28px;
+    border: 1px solid rgba(52, 211, 153, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+  }
+
+  .standly-overlay-resize-handle {
+    position: absolute;
+    z-index: 20;
+  }
+
+  .standly-overlay-resize-handle-edge {
+    border-radius: 999px;
+  }
+
+  .standly-overlay-resize-handle-corner {
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at center, rgba(255, 255, 255, 0.98) 0 1.5px, rgba(52, 211, 153, 0.92) 1.6px 100%);
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+    width: 12px;
+    height: 12px;
+  }
+
+  .standly-overlay-resize-handle-n,
+  .standly-overlay-resize-handle-s {
+    left: 18px;
+    right: 18px;
+    height: 8px;
+    cursor: ns-resize;
+  }
+
+  .standly-overlay-resize-handle-e,
+  .standly-overlay-resize-handle-w {
+    top: 18px;
+    bottom: 18px;
+    width: 8px;
+    cursor: ew-resize;
+  }
+
+  .standly-overlay-resize-handle-n {
+    top: 0;
+  }
+
+  .standly-overlay-resize-handle-s {
+    bottom: 0;
+  }
+
+  .standly-overlay-resize-handle-e {
+    right: 0;
+  }
+
+  .standly-overlay-resize-handle-w {
+    left: 0;
+  }
+
+  .standly-overlay-resize-handle-ne,
+  .standly-overlay-resize-handle-nw,
+  .standly-overlay-resize-handle-se,
+  .standly-overlay-resize-handle-sw {
+    pointer-events: auto;
+  }
+
+  .standly-overlay-resize-handle-ne,
+  .standly-overlay-resize-handle-sw {
+    cursor: nesw-resize;
+  }
+
+  .standly-overlay-resize-handle-nw,
+  .standly-overlay-resize-handle-se {
+    cursor: nwse-resize;
+  }
+
+  .standly-overlay-resize-handle-nw {
+    top: 0;
+    left: 0;
+  }
+
+  .standly-overlay-resize-handle-ne {
+    top: 0;
+    right: 0;
+  }
+
+  .standly-overlay-resize-handle-sw {
+    bottom: 0;
+    left: 0;
+  }
+
+  .standly-overlay-resize-handle-se {
+    right: 0;
+    bottom: 0;
+  }
+
+  .standly-notification-shell {
+    display: inline-flex;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .standly-notification-card {
+    @apply rounded-[28px] border border-white bg-[linear-gradient(180deg,#ffffff_0%,#f7fee7_54%,#ecfeff_100%)] p-2.5 shadow-standly;
+    overflow: hidden;
+    background-clip: padding-box;
+  }
+
+  .standly-scroll-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .standly-scroll-hidden::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": false,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": true,
+    "useDefineForClassFields": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@standly/contracts": ["packages/contracts/src/index.ts"],
+      "@standly/contracts/*": ["packages/contracts/src/*"],
+      "@standly/domain": ["packages/domain/src/index.ts"],
+      "@standly/domain/*": ["packages/domain/src/*"],
+      "@standly/db": ["packages/db/src/index.ts"],
+      "@standly/db/*": ["packages/db/src/*"],
+      "@standly/i18n": ["packages/i18n/src/index.ts"],
+      "@standly/i18n/*": ["packages/i18n/src/*"],
+      "@standly/ui": ["packages/ui/src/index.tsx"],
+      "@standly/ui/*": ["packages/ui/src/*"]
+    }
+  }
+}
