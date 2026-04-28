@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/desktop/public/standly-favicon.svg" alt="Standly logo" width="52" />
+  <img src="apps/desktop/public/standly-favicon.svg" alt="Standly logo" width="120" />
 </p>
 
 # Standly
